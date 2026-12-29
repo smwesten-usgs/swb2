@@ -2839,6 +2839,18 @@ function nf_get_first_and_last(NCFILE, iVarIndex)  result(dpValues)
 
       dpValues = real(ipValues, c_double)
 
+    case (NC_INT64)
+
+      ! netCDF converts integer values to the requested destination type.
+      ! Reading directly as double keeps the time values in the common
+      ! representation used below while accepting int64 time variables.
+      call nf_get_variable_vector_double(NCFILE=NCFILE, &
+        iNC_VarID=pNC_VAR%iNC_VarID, &
+        iNC_Start=0_c_size_t, &
+        iNC_Count=iCount, &
+        iNC_Stride=iStride, &
+        dpNC_Vars=dpValues)
+
     case (NC_FLOAT)
 
       call nf_get_variable_vector_float(NCFILE=NCFILE, &
