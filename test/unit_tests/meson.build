@@ -32,3 +32,11 @@ test('All unit tests', swbtest, workdir: meson.current_source_dir())
 foreach suite : ['timer', 'allocatable_string', 'exceptions', 'gash', 'datetime', 'fao56', 'constants', 'fstring_list', 'parameters', 'solar']
   test(suite, swbtest, args: suite, workdir: meson.current_source_dir())
 endforeach
+
+netcdf_time = executable('test_netcdf_time',
+  sources: 'test_netcdf_time.F90',
+  link_with: [swb_library],
+  link_language: 'fortran',
+  dependencies: swb_deps,
+)
+test('netcdf_time', netcdf_time)

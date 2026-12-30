@@ -168,14 +168,20 @@ module netcdf4_support
      "NC_FORMAT_NETCDF4        ", &
      "NC_FORMAT_NETCDF4_CLASSIC" ]
 
-  character (len=6), dimension(0:6), parameter :: NETCDF_DATA_TYPE = &
+  character (len=6), dimension(0:NC_STRING), parameter :: NETCDF_DATA_TYPE = &
     ["nat   ", &
      "byte  ", &
      "char  ", &
      "short ", &
      "int   ", &
      "float ", &
-     "double" ]
+     "double", &
+     "ubyte ", &
+     "ushort", &
+     "uint  ", &
+     "int64 ", &
+     "uint64", &
+     "string" ]
 
   type T_NETCDF_DIMENSION
     character (len=64)      :: sDimensionName
@@ -2839,18 +2845,6 @@ function nf_get_first_and_last(NCFILE, iVarIndex)  result(dpValues)
 
       dpValues = real(ipValues, c_double)
 
-    case (NC_INT64)
-
-      ! netCDF converts integer values to the requested destination type.
-      ! Reading directly as double keeps the time values in the common
-      ! representation used below while accepting int64 time variables.
-      call nf_get_variable_vector_double(NCFILE=NCFILE, &
-        iNC_VarID=pNC_VAR%iNC_VarID, &
-        iNC_Start=0_c_size_t, &
-        iNC_Count=iCount, &
-        iNC_Stride=iStride, &
-        dpNC_Vars=dpValues)
-
     case (NC_FLOAT)
 
       call nf_get_variable_vector_float(NCFILE=NCFILE, &
@@ -2862,8 +2856,9 @@ function nf_get_first_and_last(NCFILE, iVarIndex)  result(dpValues)
 
       dpValues = real(rpValues, c_double)
 
-    case (NC_DOUBLE)
+    case (NC_DOUBLE, NC_INT64)
 
+      ! NetCDF-C converts int64 directly to double without narrowing to int32.
       call nf_get_variable_vector_double(NCFILE=NCFILE, &
         iNC_VarID=pNC_VAR%iNC_VarID, &
         iNC_Start=0_c_size_t, &
