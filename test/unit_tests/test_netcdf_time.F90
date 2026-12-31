@@ -1,5 +1,6 @@
 program test_netcdf_time
   use iso_c_binding
+  use, intrinsic :: ieee_exceptions
   use netcdf_c_api_interfaces
   use netcdf4_support
   implicit none
@@ -24,8 +25,16 @@ contains
     integer(c_int) :: id, t, x, y, vt, vx, vy, vz
     integer :: lu, stat
     character(256) :: line
+    type(ieee_status_type) :: saved_status
 
-    call check(nc_create(path//c_null_char, ior(nc_netcdf4, nc_noclobber), id))
+    ! Match nf_create during HDF5 initialization, then restore the test environment.
+    call ieee_get_status(saved_status)
+    call ieee_set_halting_mode(ieee_invalid, .false.)
+    call ieee_set_halting_mode(ieee_divide_by_zero, .false.)
+    call ieee_set_halting_mode(ieee_overflow, .false.)
+    stat = nc_create(path//c_null_char, ior(nc_netcdf4, nc_noclobber), id)
+    call ieee_set_status(saved_status)
+    call check(stat)
     call check(nc_def_dim(id, 'time'//c_null_char, size(days,kind=c_size_t), t))
     call check(nc_def_dim(id, 'x'//c_null_char, 3_c_size_t, x))
     call check(nc_def_dim(id, 'y'//c_null_char, 3_c_size_t, y))
