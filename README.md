@@ -1,5 +1,5 @@
 SWB2 - A Modified Thornthwaite-Mather Soil-Water-Balance Code for Estimating Groundwater Recharge
-------------------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------------
 
 The Soil-Water-Balance (SWB) computer code has been developed to calculate spatial and temporal
  variations in groundwater recharge. The SWB model calculates recharge by use of commonly available
@@ -12,24 +12,24 @@ easily imported into a regional groundwater-flow model. Recharge estimates calcu
 
 Official documentation for the code may be found here: https://pubs.er.usgs.gov/publication/tm6A59.
 
-Unofficial online supplemental documentation of the code may be found [here](http://smwesten-usgs.github.io/swb2/).
+Unofficial online supplemental documentation of the code may be found [here](https://smwesten-usgs.github.io/swb2/).
 
-
-Official Version
-----------------
+Official Release Version
+------------------------
 
 Suggested citation:
 Westenbroek, S.M., 2026, Soil-Water-Balance Code version 2.4.1: U.S. Geological Survey Software Release, 18 August 2026, https://doi.org/10.5066/P1FMURCF.
 
+Windows executables, source code, and required DLLs for the official release version may be found at [doi.org/10.5066/P1FMURCF](https://doi.org/10.5066/P1FMURCF) or [github.com/DOI-USGS/swb2/releases](https://github.com/DOI-USGS/swb2/releases).
 
 Disclaimer
 ----------
-This software is in the public domain because it contains materials that originally came from the U.S. Geological Survey, an agency of the United States Department of Interior. For more information, see the official USGS copyright policy at [http://www.usgs.gov/visual-id/credit_usgs.html#copyright](http://www.usgs.gov/visual-id/credit_usgs.html#copyright)
+
+This software is in the public domain because it contains materials that originally came from the U.S. Geological Survey, an agency of the United States Department of Interior. For more information, see the official USGS copyright policy at [www.usgs.gov/information-policies-and-instructions/copyrights-and-credits#copyright](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits#copyright)
 
 This information is preliminary or provisional and is subject to revision. It is being provided to meet the need for timely best science. The information has not received final approval by the U.S. Geological Survey (USGS) and is provided on the condition that neither the USGS nor the U.S. Government shall be held liable for any damages resulting from the authorized or unauthorized use of the information. Although this software program has been used by the USGS, no warranty, expressed or implied, is made by the USGS or the U.S. Government as to the accuracy and functioning of the program and related program material nor shall the fact of distribution constitute any such warranty, and no responsibility is assumed by the USGS in connection therewith.
 
 This software is provided "AS IS."
-
 
  [
     ![CC0](http://i.creativecommons.org/p/zero/1.0/88x31.png)

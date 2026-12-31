@@ -1,6 +1,18 @@
 # Contributing to SWB2
 
+The canonical repository for SWB2 development is https://github.com/smwesten-usgs/swb2. Copies at DOI-USGS/swb2 on GitHub and at code.usgs.gov are mirrors; please do not open issues or pull requests there.
+
+> [!warning]
+> Pull requests are not being accepted at this time.
+
+We are working through a process to allow for pull requests to be re-enabled. If you have found a bug or have a suggested fix, please describe it in an issue or email to the maintainer (smwesten@usgs.gov).
+
 ## Getting Started
+
+Reminder: pull requests are not being accepted at this time. When they are re-enabled, the steps for contributing are given below. 
+
+> [!note]
+> We are working through additional steps required in order to accomodate external and possible AI submissions. The steps below will likely change.
 
 Active development happens at [smwesten-usgs/swb2](https://github.com/smwesten-usgs/swb2). To contribute:
 
@@ -52,18 +64,18 @@ Override NetCDF location: `meson setup builddir -Dnetcdf_root=/path/to/netcdf`
 
 We follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/):
 
-| Prefix | Use |
-|--------|-----|
-| `fix:` | Bug fix (PATCH version bump) |
-| `feat:` | New feature (MINOR version bump) |
-| `refactor:` | Code restructuring, no behavior change |
-| `perf:` | Performance improvement |
-| `test:` | Adding or modifying tests |
-| `docs:` | Documentation changes |
-| `build:` | Build system or dependency changes |
-| `ci:` | CI configuration changes |
-| `style:` | Formatting, indentation, comments |
-| `chore:` | Miscellaneous (gitignore, line endings, etc.) |
+| Prefix        | Use                                           |
+| ------------- | --------------------------------------------- |
+| `fix:`      | Bug fix (PATCH version bump)                  |
+| `feat:`     | New feature (MINOR version bump)              |
+| `refactor:` | Code restructuring, no behavior change        |
+| `perf:`     | Performance improvement                       |
+| `test:`     | Adding or modifying tests                     |
+| `docs:`     | Documentation changes                         |
+| `build:`    | Build system or dependency changes            |
+| `ci:`       | CI configuration changes                      |
+| `style:`    | Formatting, indentation, comments             |
+| `chore:`    | Miscellaneous (gitignore, line endings, etc.) |
 
 For breaking changes, include `BREAKING CHANGE:` in the commit body. A breaking change can accompany any prefix type.
 
