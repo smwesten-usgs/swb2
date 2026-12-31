@@ -223,7 +223,6 @@ MODFLOW6 provides an excellent reference for a mature Fortran scientific code wi
 
 ### New files:
 - `.github/workflows/ci.yml`
-- `.github/workflows/sync-doi-usgs.yml`
 - `.fprettify.yaml`
 - `.codespellrc`
 - `pixi.toml`

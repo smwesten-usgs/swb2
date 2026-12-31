@@ -96,28 +96,6 @@ git config alias.release-sync "!git push upstream main --tags && git push gitlab
 git release-sync
 ```
 
-### Automated sync (optional future CI)
-
-A GitHub Actions workflow on smwesten-usgs can auto-push to DOI-USGS on successful main builds:
-
-```yaml
-# .github/workflows/sync-doi-usgs.yml
-on:
-  push:
-    branches: [main]
-    tags: ['v*']
-jobs:
-  sync:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - run: |
-          git remote add doi https://x-access-token:${{ secrets.DOI_USGS_TOKEN }}@github.com/DOI-USGS/swb2.git
-          git push doi main --tags
-```
-
 ## Tagging Releases
 
 ```bash
