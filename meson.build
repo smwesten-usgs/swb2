@@ -1,7 +1,7 @@
 project(
   'swb2',
   ['fortran', 'c', 'cpp'],
-  version: 'v2.4.1',
+  version: '2.4.1',
   meson_version: '>= 1.6.0',
   default_options: ['optimization=2', 'debug=true', 'fortran_std=f2018']
 )
@@ -30,7 +30,8 @@ message('GIT HASH IS: ' + git_hash_str)
 message('VERSION IS: ' + version)
 
 # Version parsing
-version_core = version.substring(1)
+#version_core = version.substring(1)
+version_core = version
 version_parts = version_core.split('.')
 swb_major_version = version_parts[0]
 swb_minor_version = version_parts[1]
