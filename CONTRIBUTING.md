@@ -9,6 +9,11 @@ We are working through a process to allow for pull requests to be re-enabled. If
 
 ## Getting Started
 
+Reminder: pull requests are not being accepted at this time. When they are re-enabled, the steps for contributing are given below. 
+
+> [!note]
+> We are working through additional steps required in order to accomodate external and possible AI submissions. The steps below will likely change.
+
 Active development happens at [smwesten-usgs/swb2](https://github.com/smwesten-usgs/swb2). To contribute:
 
 1. Fork the repository on GitHub
